@@ -10,7 +10,7 @@ export default function Hero() {
         src={IMAGES.hero}
         alt="A premium living room designed by Unique Interiors"
         className="hero-zoom absolute inset-0 h-full w-full object-cover"
-        fetchpriority="high"
+        fetchPriority="high"
         decoding="async"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-forest-deep via-forest/45 to-forest-deep/30" aria-hidden="true" />
