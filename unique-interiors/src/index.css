@@ -1,0 +1,293 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-forest: #102820;
+  --color-forest-deep: #0b1a14;
+  --color-gold: #c6a46a;
+  --color-gold-deep: #a5854d;
+  --color-ivory: #f5f0e7;
+  --color-charcoal: #191c19;
+  --color-sage: #a4ad9a;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f5f0e7;
+  color: #191c19;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: #c6a46a;
+  color: #102820;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0b1a14;
+}
+::-webkit-scrollbar-thumb {
+  background: #c6a46a;
+  border: 2px solid #0b1a14;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d9c19a;
+}
+
+/* ---------- Scroll reveal ---------- */
+.reveal-base {
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+/* ---------- Hero line-mask typography ---------- */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.mask-inner {
+  display: inline-block;
+  transform: translateY(120%);
+  animation: mask-rise 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes mask-rise {
+  to {
+    transform: translateY(0);
+  }
+}
+
+.hero-fade {
+  opacity: 0;
+  animation: hero-fade 1s ease forwards;
+}
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slow breathing zoom */
+.hero-zoom {
+  animation: hero-breathe 26s ease-in-out infinite alternate;
+}
+@keyframes hero-breathe {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+
+/* Scroll indicator dot */
+.scroll-dot {
+  animation: scroll-dot 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes scroll-dot {
+  0% {
+    transform: translateY(-140%);
+  }
+  55% {
+    transform: translateY(260%);
+  }
+  100% {
+    transform: translateY(430%);
+  }
+}
+
+/* Rotating hero badge */
+.badge-spin {
+  animation: badge-spin 28s linear infinite;
+}
+@keyframes badge-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Lightbox entrance */
+.lightbox-in {
+  animation: lightbox-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.97);
+  }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  overflow: hidden;
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 1.05rem 1.9rem;
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease,
+    transform 0.4s ease;
+}
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+.btn-sm {
+  padding: 0.72rem 1.4rem;
+  font-size: 0.62rem;
+}
+
+.btn-gold {
+  background-color: #c6a46a;
+  color: #102820;
+}
+.btn-gold::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.55) 50%, transparent 60%);
+  transform: translateX(-130%);
+  transition: transform 0.9s ease;
+  pointer-events: none;
+}
+.btn-gold:hover {
+  background-color: #d4b47c;
+}
+.btn-gold:hover::before {
+  transform: translateX(130%);
+}
+
+.btn-forest {
+  background-color: #102820;
+  color: #f5f0e7;
+}
+.btn-forest:hover {
+  background-color: #1c4434;
+}
+
+.btn-outline {
+  border: 1px solid rgba(16, 40, 32, 0.35);
+  color: #102820;
+  background: transparent;
+}
+.btn-outline:hover {
+  border-color: #c6a46a;
+  color: #a5854d;
+  background: rgba(198, 164, 106, 0.08);
+}
+
+.btn-outline-light {
+  border: 1px solid rgba(245, 240, 231, 0.35);
+  color: #f5f0e7;
+  background: transparent;
+}
+.btn-outline-light:hover {
+  border-color: #c6a46a;
+  color: #c6a46a;
+}
+
+/* ---------- Nav link underline draw ---------- */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 1px;
+  background: #c6a46a;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Subtle film grain ---------- */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .mask-inner {
+    animation: none;
+    transform: none;
+  }
+  .hero-fade {
+    animation: none;
+    opacity: 1;
+  }
+  .hero-zoom,
+  .marquee-track,
+  .badge-spin,
+  .scroll-dot {
+    animation: none;
+  }
+  .reveal-base {
+    transition: none;
+  }
+}

@@ -1,0 +1,23 @@
+// Real project photography supplied for Unique Interiors.
+export const IMAGES = {
+  hero: "/images/tv-feature.jpg",
+  introMain: "/images/green-salon.jpg",
+  introDetail: "/images/sage-wardrobe.jpg",
+  serviceResidential: "/images/white-tv-unit.jpg",
+  serviceKitchens: "/images/wood-tv-unit.jpg",
+  serviceBedrooms: "/images/sage-wardrobe.jpg",
+  serviceLiving: "/images/marble-tv-wall.jpg",
+  serviceCommercial: "/images/pink-bridal-studio.jpg",
+  serviceOffices: "/images/white-tv-unit.jpg",
+  serviceSalons: "/images/green-salon.jpg",
+  serviceCeiling: "/images/tv-feature.jpg",
+  prMendonsa: "/images/tv-feature.jpg",
+  prGoldleaf: "/images/green-salon.jpg",
+  prSageOak: "/images/sage-wardrobe.jpg",
+  prCedar: "/images/wood-tv-unit.jpg",
+  prEmerald: "/images/marble-tv-wall.jpg",
+  prRailway: "/images/pink-bridal-studio.jpg",
+  prIvory: "/images/white-tv-unit.jpg",
+  prMoonlit: "/images/tv-feature.jpg",
+  prDusk: "/images/marble-tv-wall.jpg",
+} as const;
